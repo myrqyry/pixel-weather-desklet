@@ -1,0 +1,9 @@
+{
+  "uuid": "pixel-weather@myrqyry",
+  "name": "Pixel Weather",
+  "description": "An animated 16×16 pixel-weather dashboard and clock for Cinnamon.",
+  "version": "0.1.0",
+  "prevent-decorations": true,
+  "max-instances": "5",
+  "author": "myrqyry"
+}

@@ -1,0 +1,10 @@
+# Local settings, workspace notes and generated files
+.meristem/
+.agents/
+AGENTS.md
+ACTIVE_WORK.md
+.env*
+*.log
+node_modules/
+__pycache__/
+repomix-output*

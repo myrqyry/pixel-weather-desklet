@@ -1,0 +1,202 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": ["general", "appearance", "weather", "animation"],
+    "general": {
+      "type": "page",
+      "title": "General",
+      "sections": ["clock-section", "layout-section"]
+    },
+    "appearance": {
+      "type": "page",
+      "title": "Fonts",
+      "sections": ["font-section"]
+    },
+    "weather": {
+      "type": "page",
+      "title": "Weather",
+      "sections": ["weather-location-section", "weather-units-section"]
+    },
+    "animation": {
+      "type": "page",
+      "title": "Pixel animation",
+      "sections": ["sprite-section", "background-section"]
+    },
+    "clock-section": {
+      "type": "section",
+      "title": "Clock & date",
+      "keys": ["use-24h", "show-seconds"]
+    },
+    "layout-section": {
+      "type": "section",
+      "title": "Layout",
+      "keys": ["panel-width"]
+    },
+    "font-section": {
+      "type": "section",
+      "title": "Typography",
+      "keys": ["day-font", "date-font", "clock-font", "weather-font", "body-font"]
+    },
+    "weather-location-section": {
+      "type": "section",
+      "title": "Location",
+      "keys": ["latitude", "longitude", "weather-refresh-minutes"]
+    },
+    "weather-units-section": {
+      "type": "section",
+      "title": "Units",
+      "keys": ["temperature-unit", "wind-speed-unit"]
+    },
+    "sprite-section": {
+      "type": "section",
+      "title": "16×16 sprite",
+      "keys": ["animate-weather", "animation-speed-ms", "sprite-scale", "show-pixel-grid"]
+    },
+    "background-section": {
+      "type": "section",
+      "title": "Bayer-dithered background",
+      "keys": ["background-mode", "background-strength", "background-cell-size", "background-speed"]
+    }
+  },
+
+  "use-24h": {
+    "type": "switch",
+    "default": true,
+    "description": "Use 24-hour time"
+  },
+  "show-seconds": {
+    "type": "switch",
+    "default": true,
+    "description": "Show seconds"
+  },
+  "panel-width": {
+    "type": "spinbutton",
+    "default": 390,
+    "min": 320,
+    "max": 640,
+    "step": 10,
+    "units": "px",
+    "description": "Desklet width"
+  },
+
+  "day-font": {
+    "type": "fontchooser",
+    "default": "Ubuntu Bold 30",
+    "description": "Day-of-week font"
+  },
+  "date-font": {
+    "type": "fontchooser",
+    "default": "Ubuntu Medium 28",
+    "description": "Date font",
+    "tooltip": "The date is deliberately larger and uses YYYY-MM-DD."
+  },
+  "clock-font": {
+    "type": "fontchooser",
+    "default": "DejaVu Sans Mono Bold 58",
+    "description": "Clock font"
+  },
+  "weather-font": {
+    "type": "fontchooser",
+    "default": "Ubuntu Bold 22",
+    "description": "Weather summary font"
+  },
+  "body-font": {
+    "type": "fontchooser",
+    "default": "Ubuntu Regular 13",
+    "description": "Details and forecast font"
+  },
+
+  "latitude": {
+    "type": "entry",
+    "default": "",
+    "description": "Latitude",
+    "tooltip": "Sent to Open-Meteo over HTTPS for the weather request. Not displayed on the desklet. Weather data: Open-Meteo (CC BY 4.0)."
+  },
+  "longitude": {
+    "type": "entry",
+    "default": "",
+    "description": "Longitude",
+    "tooltip": "Sent to Open-Meteo over HTTPS for the weather request. Not displayed on the desklet. Weather data: Open-Meteo (CC BY 4.0)."
+  },
+  "weather-refresh-minutes": {
+    "type": "spinbutton",
+    "default": 10,
+    "min": 5,
+    "max": 120,
+    "step": 5,
+    "units": "minutes",
+    "description": "Weather refresh interval"
+  },
+  "temperature-unit": {
+    "type": "combobox",
+    "default": "fahrenheit",
+    "options": {
+      "Fahrenheit": "fahrenheit",
+      "Celsius": "celsius"
+    },
+    "description": "Temperature unit"
+  },
+  "wind-speed-unit": {
+    "type": "combobox",
+    "default": "mph",
+    "options": {
+      "mph": "mph",
+      "km/h": "kmh",
+      "m/s": "ms"
+    },
+    "description": "Wind speed unit"
+  },
+
+  "animate-weather": {
+    "type": "switch",
+    "default": true,
+    "description": "Animate current weather"
+  },
+  "animation-speed-ms": {
+    "type": "spinbutton",
+    "default": 0,
+    "min": 0,
+    "max": 1000,
+    "step": 20,
+    "units": "ms",
+    "description": "Animation frame time override",
+    "tooltip": "0 uses each weather condition’s own speed; a positive value overrides it."
+  },
+  "sprite-scale": {
+    "type": "spinbutton",
+    "default": 7,
+    "min": 4,
+    "max": 12,
+    "step": 1,
+    "units": "×",
+    "description": "Main sprite scale",
+    "tooltip": "A 16×16 logical sprite at 7× renders as 112×112 pixels."
+  },
+  "show-pixel-grid": {
+    "type": "switch",
+    "default": false,
+    "description": "Show faint 16×16 grid lines"
+  },
+  "background-mode": {
+    "type": "combobox",
+    "default": "aurora",
+    "options": {"Off": "off", "Aurora": "aurora", "Ocean tide": "tide", "Rose plasma": "plasma"},
+    "description": "Background effect"
+  },
+  "background-strength": {
+    "type": "spinbutton",
+    "default": 45, "min": 0, "max": 100, "step": 5, "units": "%",
+    "description": "Dither strength"
+  },
+  "background-cell-size": {
+    "type": "spinbutton",
+    "default": 4, "min": 2, "max": 10, "step": 1, "units": "px",
+    "description": "Dither pixel size"
+  },
+  "background-speed": {
+    "type": "spinbutton",
+    "default": 30, "min": 0, "max": 100, "step": 5, "units": "%",
+    "description": "Background motion speed",
+    "tooltip": "0 freezes the selected dithered background; Off restores the plain panel."
+  }
+}
