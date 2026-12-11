@@ -1,5 +1,9 @@
 # Pixel Weather
 
+**License:** [GPL-3.0-or-later](LICENSE)
+
+<img src="docs/pixel-weather.png" alt="Pixel Weather dashboard showing a pixel-art clock, crescent moon, dithered background and five-day forecast" width="426">
+
 A pixel-art clock and weather dashboard for the Cinnamon desktop, combining:
 
 - full weekday
@@ -98,9 +102,10 @@ or telemetry are included.
 
 ## Source licensing
 
-No software reuse license has been selected for this repository yet.
-The weather data license above applies to the provider's data, not to
-the desklet's source code.
+Pixel Weather is free software licensed under the GNU General Public
+License, version 3 or (at your option) any later version
+(`GPL-3.0-or-later`). See [LICENSE](LICENSE). The weather data license
+and Open-Meteo API terms above remain separate from this software license.
 
 ## Validation
 

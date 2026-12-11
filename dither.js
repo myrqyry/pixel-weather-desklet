@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2026 myrqyry
+ */
 // Four-level ordered Bayer quantization; the grid stays anchored while
 // the underlying low-frequency field moves. No noise textures or shaders.
 var BAYER = [

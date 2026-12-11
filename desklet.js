@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2026 myrqyry
+ */
 const Desklet = imports.ui.desklet;
 const Settings = imports.ui.settings;
 const Mainloop = imports.mainloop;

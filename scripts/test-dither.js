@@ -1,3 +1,6 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2026 myrqyry
+ */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const dither = require("../dither");
