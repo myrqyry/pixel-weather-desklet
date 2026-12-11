@@ -459,6 +459,7 @@ PixelWeatherDesklet.prototype = {
         [
             ["use-24h", "use24h"],
             ["show-seconds", "showSeconds"],
+            ["stack-minutes", "stackMinutes"],
             ["panel-width", "panelWidth"],
             ["day-font", "dayFont"],
             ["date-font", "dateFont"],
@@ -537,8 +538,11 @@ PixelWeatherDesklet.prototype = {
         this.timeRow = new St.BoxLayout({ vertical: true, style_class: "pixel-weather-dashboard-time-row",
             x_align: center, x_expand: true, y_expand: true, y_align: center });
         this.timeLabel = this._label("pixel-weather-dashboard-time");
+        this.minutesLabel = this._label("pixel-weather-dashboard-time");
+        this.minutesLabel.hide();
         this.secondsLabel = this._label("pixel-weather-dashboard-seconds");
         this.timeRow.add_child(this.timeLabel);
+        this.timeRow.add_child(this.minutesLabel);
         this.timeRow.add_child(this.secondsLabel);
         this.clockPane.add_child(this.timeRow);
 
@@ -622,7 +626,8 @@ PixelWeatherDesklet.prototype = {
             return;
         var natural = function (actor) { return actor.get_preferred_width(-1)[1]; };
         var plan = layoutPlan(this.panelWidth, this.spriteScale,
-            Math.max(natural(this.timeLabel), this.showSeconds ? natural(this.secondsLabel) : 0),
+            Math.max(natural(this.timeLabel), this.minutesLabel.visible ? natural(this.minutesLabel) : 0,
+                this.secondsLabel.visible ? natural(this.secondsLabel) : 0),
             natural(this.dayLabel), natural(this.dateLabel));
         this.header.vertical = !plan.headerSplit;
         this.dateLabel.x_align = plan.headerSplit ? Clutter.ActorAlign.END : Clutter.ActorAlign.START;
@@ -667,6 +672,7 @@ PixelWeatherDesklet.prototype = {
         this.dayLabel.set_style(this._fontCss(this.dayFont, "Ubuntu Bold 30"));
         this.dateLabel.set_style(this._fontCss(this.dateFont, "Ubuntu Medium 28"));
         this.timeLabel.set_style(this._fontCss(this.clockFont, "DejaVu Sans Mono Bold 58"));
+        this.minutesLabel.set_style(this._fontCss(this.clockFont, "DejaVu Sans Mono Bold 58"));
         this.secondsLabel.set_style(this._fontCss(this.clockFont, "DejaVu Sans Mono Bold 58", 24 / 58));
         this.summaryLabel.set_style(this._fontCss(this.weatherFont, "Ubuntu Bold 22", 0.86));
         this.tempLabel.set_style(this._fontCss(this.bodyFont, "Ubuntu Regular 13", 25 / 13));
@@ -707,7 +713,7 @@ PixelWeatherDesklet.prototype = {
             return;
         if (key.indexOf("background-") === 0) {
             this._applyBackground();
-        } else if (["use-24h", "show-seconds"].indexOf(key) >= 0) {
+        } else if (["use-24h", "show-seconds", "stack-minutes"].indexOf(key) >= 0) {
             this._updateClock();
         } else if (key === "weather-refresh-minutes") {
             this._startWeatherTimer();
@@ -740,8 +746,8 @@ PixelWeatherDesklet.prototype = {
         });
     },
 
-    _updateClock: function () {
-        var now = new Date();
+    _updateClock: function (now) {
+        now = now || new Date();
         var day = now.toLocaleDateString(undefined, { weekday: "long" });
         var date = now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
         this.dayLabel.set_text(day);
@@ -756,11 +762,16 @@ PixelWeatherDesklet.prototype = {
                 hour = 12;
         }
 
-        var clock = pad2(hour) + ":" + pad2(now.getMinutes()) + (this.showSeconds ? "" : suffix);
+        var stacked = !!this.stackMinutes;
+        var minutes = pad2(now.getMinutes());
+        var clock = stacked ? pad2(hour) : pad2(hour) + ":" + minutes + (this.showSeconds ? "" : suffix);
+        var secondary = this.showSeconds ? pad2(now.getSeconds()) + suffix : (stacked ? suffix.trim() : "");
         this.timeLabel.set_text(clock);
-        this.secondsLabel.set_text(this.showSeconds ? pad2(now.getSeconds()) + suffix : "");
-        this.secondsLabel.visible = !!this.showSeconds;
-        var layoutKey = [day, date, clock, !!this.showSeconds, suffix].join("|");
+        this.minutesLabel.set_text(stacked ? minutes : "");
+        this.minutesLabel.visible = stacked;
+        this.secondsLabel.set_text(secondary);
+        this.secondsLabel.visible = secondary !== "";
+        var layoutKey = [day, date, clock, minutes, stacked, !!this.showSeconds, suffix].join("|");
         if (this._clockLayoutKey !== layoutKey) {
             this._clockLayoutKey = layoutKey;
             this._applyLayout();

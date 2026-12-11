@@ -25,7 +25,7 @@
     "clock-section": {
       "type": "section",
       "title": "Clock & date",
-      "keys": ["use-24h", "show-seconds"]
+      "keys": ["use-24h", "show-seconds", "stack-minutes"]
     },
     "layout-section": {
       "type": "section",
@@ -68,6 +68,12 @@
     "type": "switch",
     "default": true,
     "description": "Show seconds"
+  },
+  "stack-minutes": {
+    "type": "switch",
+    "default": false,
+    "description": "Stack hours and minutes",
+    "tooltip": "Place minutes on a separate line and remove the colon."
   },
   "panel-width": {
     "type": "spinbutton",

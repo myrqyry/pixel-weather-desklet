@@ -30,7 +30,7 @@ test("malformed daily arrays do not mutate current weather",()=>{const {d}=fixtu
 test("zero coordinates valid; invalidation cancels stale response and clears cards",()=>{const {d,requests}=fixture();d._refreshWeather();assert.equal(requests.length,1);const old=requests[0];d.latitude=91;d._refreshWeather();assert.equal(requests.length,1);assert.equal(old.cancel.cancelled,true);old.cb(d._session,payload());assert.equal(d.summaryLabel.text,"Invalid coordinates");assert.equal(d.forecastCards[0].day.text,"");});
 test("unrelated settings do not restart sprite or request; coordinate edits debounce",()=>{const {d,timers}=fixture();let appearance=0,clock=0,refresh=0;d._applyAppearance=()=>appearance++;d._updateClock=()=>clock++;d._refreshWeather=()=>refresh++;d._onSettingsChanged("use-24h");assert.deepEqual([appearance,clock,refresh],[0,1,0]);d._onSettingsChanged("latitude");d._onSettingsChanged("longitude");assert.equal(refresh,0);assert.equal(timers.size,1);assert.equal([...timers.values()][0].ms,600);[...timers.values()][0].cb();assert.equal(refresh,1);});
 test("sprite built-in speed, unchanged configure, destruction and import path",()=>{const {ctx,timers,imports}=fixture();const sprite=new ctx.api.PixelSprite("cloudy",7,true,0,false);assert.equal([...timers.values()][0].ms,sprites.ANIMATIONS.cloudy.interval);const initial=sprite.timeout;sprite.configure(7,true,0,false);assert.equal(sprite.timeout,initial);const canvas=sprite.canvas;sprite.destroy();assert.equal(timers.size,0);assert.equal(canvas.disconnected,true);assert.equal(imports.searchPath.length,1);});
-test("12-hour suffix follows seconds",()=>{const {d,label}=fixture();d.dayLabel=label();d.dateLabel=label();d.timeLabel=label();d.secondsLabel=label();d.use24h=false;d.showSeconds=true;d._updateClock();assert.match(d.timeLabel.text,/^\d\d:\d\d$/);assert.match(d.secondsLabel.text,/^\d\d [AP]M$/);});
+test("12-hour suffix follows seconds",()=>{const {d,label}=fixture();d.dayLabel=label();d.dateLabel=label();d.timeLabel=label();d.minutesLabel=label();d.secondsLabel=label();d.use24h=false;d.showSeconds=true;d._updateClock();assert.match(d.timeLabel.text,/^\d\d:\d\d$/);assert.match(d.secondsLabel.text,/^\d\d [AP]M$/);});
 
 test("reload/removal cancels network and timers, finalizes settings once",()=>{
     const {d,requests,timers}=fixture();
@@ -69,7 +69,7 @@ test("appearance updates every forecast card with the desklet receiver",()=>{
     const {d}=fixture();
     d._fontCss=(_raw,_fallback,ratio=1)=>"font-size: "+Math.round(13*ratio)+"px;";
     const style=()=>({set_style(v){this.style=v;}});
-    for(const key of ["root","dayLabel","dateLabel","timeLabel","secondsLabel","summaryLabel","tempLabel"])d[key]=style();
+    for(const key of ["root","dayLabel","dateLabel","timeLabel","minutesLabel","secondsLabel","summaryLabel","tempLabel"])d[key]=style();
     for(const stat of Object.values(d.stats)){stat.label=style();stat.value=style();}
     for(const card of d.forecastCards){card.day=style();card.temps=style();card.low=style();card.desc=style();}
     d.mainSprite.configure=()=>{};
@@ -153,4 +153,36 @@ test("background-only settings do not reconfigure fonts or fetch weather",()=>{
     for(const key of ["background-mode","background-speed","background-cell-size","background-strength"])
         d._onSettingsChanged(key);
     assert.equal(applied,4);
+});
+
+test("stacked clock separates hours and minutes without colon, preserving period and seconds",()=>{
+    const {d,label}=fixture();
+    for(const key of ["dayLabel","dateLabel","timeLabel","minutesLabel","secondsLabel"])d[key]=label();
+    const now=new Date(2026,11,10,0,7,9);
+    d.stackMinutes=true;d.use24h=false;d.showSeconds=true;
+    d._updateClock(now);
+    assert.equal(d.timeLabel.text,"12");
+    assert.equal(d.minutesLabel.text,"07");
+    assert.equal(d.minutesLabel.visible,true);
+    assert.equal(d.secondsLabel.text,"09 AM");
+    d.showSeconds=false;d._updateClock(now);
+    assert.equal(d.secondsLabel.text,"AM");
+    assert.equal(d.secondsLabel.visible,true);
+    d.use24h=true;d._updateClock(now);
+    assert.equal(d.timeLabel.text,"00");
+    assert.equal(d.minutesLabel.text,"07");
+    assert.equal(d.secondsLabel.visible,false);
+    d.stackMinutes=false;d.use24h=false;d._updateClock(now);
+    assert.equal(d.timeLabel.text,"12:07 AM");
+    assert.equal(d.minutesLabel.visible,false);
+    assert.equal(d.secondsLabel.visible,false);
+});
+test("stacked clock settings update only the clock",()=>{
+    const {d}=fixture();
+    let updates=0;
+    d._updateClock=()=>updates++;
+    d._applyAppearance=()=>assert.fail("appearance restarted");
+    d._refreshWeather=()=>assert.fail("weather requested");
+    d._onSettingsChanged("stack-minutes");
+    assert.equal(updates,1);
 });

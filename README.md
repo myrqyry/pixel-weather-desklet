@@ -17,7 +17,10 @@ A pixel-art clock and weather dashboard for the Cinnamon desktop, combining:
 
 ## Dashboard layout
 
-The weekday and ISO date sit above a split clock/current-weather hero. At
+The weekday and ISO date sit above a split clock/current-weather hero.
+Enable **General → Clock & date → Stack hours and minutes** for a
+two-line, colon-free clock. Optional seconds and the AM/PM indicator
+remain beneath the minutes. At
 narrow widths or with larger fonts and sprites, the header and hero stack
 rather than shrinking the selected fonts or main art. Four weather-stat
 cards form a two-column grid; five equal-width forecast cards have separate
